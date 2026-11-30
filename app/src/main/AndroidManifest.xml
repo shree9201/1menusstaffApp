@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -14,6 +15,9 @@
         android:theme="@style/Theme._1Menus"
         android:name=".MenusApplication"
         tools:targetApi="31">
+        <meta-data
+            android:name="com.onesignal.NotificationServiceExtension"
+            android:value="com.droptechsolution.menus.push.OneSignalNotificationServiceExtension" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

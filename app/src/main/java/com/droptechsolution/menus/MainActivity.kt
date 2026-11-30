@@ -19,15 +19,17 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,11 +39,8 @@ import com.droptechsolution.menus.home.HomeViewModel
 import com.droptechsolution.menus.home.HomeViewModelFactory
 import com.droptechsolution.menus.home.ILoginClicked
 import com.droptechsolution.menus.home.details.HomeActivity
+import com.droptechsolution.menus.push.NotificationIntents
 import com.droptechsolution.menus.ui.theme._1MenusTheme
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.text.font.Font
-import androidx.compose.ui.text.font.FontFamily
-import com.droptechsolution.menus.R
 import com.droptechsolution.shared.navigation.MenusNavHost
 import com.droptechsolution.shared.ui.faicon.LocalFontAwesomeSolid
 import javax.inject.Inject
@@ -80,10 +79,7 @@ class MainActivity : ComponentActivity(), ILoginClicked {
         requestPermissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
         viewModel = ViewModelProvider(this, factory)
             .get(HomeViewModel::class.java)
-
-
-
-
+        NotificationIntents.handleIncoming(intent)
         setContent {
             _1MenusTheme {
                 CompositionLocalProvider(
@@ -93,6 +89,12 @@ class MainActivity : ComponentActivity(), ILoginClicked {
                 }
             }
         }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        NotificationIntents.handleIncoming(intent)
     }
 
     override fun onResume() {

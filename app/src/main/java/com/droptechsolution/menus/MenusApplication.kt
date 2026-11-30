@@ -6,6 +6,9 @@ import com.droptechsolution.menus.common.di.ApplicationModule
 import com.droptechsolution.menus.common.di.DaggerAppComponent
 import com.droptechsolution.shared.common.data.initAndroidDataStore
 import com.droptechsolution.shared.common.di.initKoin
+import com.droptechsolution.menus.push.OneSignalForegroundNotificationListener
+import com.droptechsolution.menus.push.OneSignalNotificationClickListener
+import com.droptechsolution.menus.push.PushNotificationPresenter
 import com.droptechsolution.shared.push.OneSignalConfig
 import com.onesignal.OneSignal
 import com.onesignal.debug.LogLevel
@@ -24,6 +27,13 @@ class MenusApplication : Application() {
 
         OneSignal.Debug.logLevel = LogLevel.VERBOSE
         OneSignal.initWithContext(this, OneSignalConfig.APP_ID)
+        PushNotificationPresenter(this).ensureChannel()
+        OneSignal.Notifications.addForegroundLifecycleListener(
+            OneSignalForegroundNotificationListener(this),
+        )
+        OneSignal.Notifications.addClickListener(
+            OneSignalNotificationClickListener(this),
+        )
         CoroutineScope(Dispatchers.IO).launch {
             OneSignal.Notifications.requestPermission(false)
         }
